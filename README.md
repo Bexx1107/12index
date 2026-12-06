@@ -89,7 +89,7 @@ Every pack ships with strict 1:1 Light & Dark parity across 12 component groups:
 
 | # | Pack | Slug | Visual System | Live |
 | :-: | :--- | :--- | :--- | :-: |
-| `01` | **Apple Liquid Glass** | `apple-liquid-glass` | Low-blur crystal glass (`210%` saturation), crisp rims, sticky backdrop | [Open ↗](https://12index.mashina.si/explorer) |
+| `01` | **Liquid Glass** | `liquid-glass` | Low-blur crystal glass (`210%` saturation), crisp rims, sticky backdrop | [Open ↗](https://12index.mashina.si/explorer) |
 | `02` | **Material Muted Tonal** | `material-muted` | Crisp monochrome controls paired with six muted Material tonal surfaces | [Open ↗](https://12index.mashina.si/explorer#02) |
 | `03` | **Print Monograph** | `print-monograph` | Editorial gallery typography, hairline rules, underline inputs | [Open ↗](https://12index.mashina.si/explorer#03) |
 | `04` | **Sculpted Matte Ceramic** | `matte-ceramic` | Raised porcelain/basalt pads paired with milled recessed wells | [Open ↗](https://12index.mashina.si/explorer#04) |
@@ -99,7 +99,7 @@ Every pack ships with strict 1:1 Light & Dark parity across 12 component groups:
 | `08` | **Thermal Paper** | `thermal-paper` | Latent hairline receipt controls that develop carbon ink on proximity | [Open ↗](https://12index.mashina.si/explorer#08) |
 | `09` | **Ferrofluid Mercury** | `ferrofluid-mercury` | Isolated SVG alpha-threshold metaball pools with gliding liquid pills | [Open ↗](https://12index.mashina.si/explorer#09) |
 | `10` | **Topographic Contours** | `topo-contour` | Zero straight borders — procedural concentric SVG elevation islands | [Open ↗](https://12index.mashina.si/explorer#10) |
-| `11` | **Frutiger Aero Vista** | `frutiger-aero` | 2006–2008 double-bevel glass frames, gel buttons, 3D glossy SVG icons | [Open ↗](https://12index.mashina.si/explorer#11) |
+| `11` | **Frutiger Aero** | `frutiger-aero` | 2006–2008 double-bevel glass frames, gel buttons, 3D glossy SVG icons | [Open ↗](https://12index.mashina.si/explorer#11) |
 | `12` | **Optical Chroma Prism** | `optical-chroma` | Zero circles — chamfered prism blades, octagonal tiles, foil dispersion | [Open ↗](https://12index.mashina.si/explorer#12) |
 
 ---
