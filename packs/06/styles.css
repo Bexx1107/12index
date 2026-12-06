@@ -1474,12 +1474,12 @@ input:focus-visible,
   gap: 14px;
 }
 
-/* Featured Pro card: rich diagonal halftone stipple wave forming the card body */
+/* Featured Pro card: bolder stippled perimeter framing a crisp readable core */
 .dm-price-card.is-featured::before {
-  background-image: radial-gradient(circle, var(--dot-strong) 1.25px, transparent 1.35px);
+  background-image: radial-gradient(circle, var(--dot-strong) 1.2px, transparent 1.32px);
   background-size: 4.5px 4.5px;
-  -webkit-mask-image: linear-gradient(145deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
-  mask-image: linear-gradient(145deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 48% 50%, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.18) 58%, rgba(0, 0, 0, 1) 100%);
+  mask-image: radial-gradient(ellipse 72% 68% at 48% 50%, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.18) 58%, rgba(0, 0, 0, 1) 100%);
 }
 
 .dm-price-head {
