@@ -59,76 +59,76 @@ input:focus-visible,
 
 .theme-light {
   --bg: #f6f6f4;
-  --surface-veil: rgba(246, 246, 244, 0.72);
+  --surface-veil: rgba(247, 247, 245, 0.91);
   --surface-solid: #f6f6f4;
-  --surface-popover: rgba(248, 248, 246, 0.96);
+  --surface-popover: rgba(248, 248, 246, 0.98);
 
   --fg: #0a0a0a;
-  --fg-muted: #505050;
-  --fg-faint: #7b7b7b;
+  --fg-muted: #3b3b3b;
+  --fg-faint: #5e5e5e;
 
   --inv-bg: #0a0a0a;
   --inv-fg: #f6f6f4;
 
-  /* Dot-field inks (these literally form the shapes!) */
+  /* Dot-field inks (sculpt edges & volume while keeping text cores crisp) */
   --dot-soft: rgba(10, 10, 10, 0.11);
-  --dot-mid: rgba(10, 10, 10, 0.2);
-  --dot-btn: rgba(10, 10, 10, 0.28);
-  --dot-btn-hover: rgba(10, 10, 10, 0.38);
+  --dot-mid: rgba(10, 10, 10, 0.22);
+  --dot-btn: rgba(10, 10, 10, 0.30);
+  --dot-btn-hover: rgba(10, 10, 10, 0.42);
   --dot-strong: rgba(10, 10, 10, 0.34);
   --dot-dense: rgba(10, 10, 10, 0.48);
   --dot-dim: rgba(10, 10, 10, 0.14);
-  --dot-on-inv: rgba(246, 246, 244, 0.22);
-  --btn-core-veil: rgba(246, 246, 244, 0.82);
-  --btn-core-veil-hover: rgba(246, 246, 244, 0.68);
-  --badge-core-veil: rgba(246, 246, 244, 0.94);
+  --dot-on-inv: rgba(246, 246, 244, 0.10);
+  --btn-core-veil: rgba(247, 247, 245, 0.95);
+  --btn-core-veil-hover: rgba(247, 247, 245, 0.86);
+  --badge-core-veil: rgba(247, 247, 245, 0.96);
 
-  --hairline: rgba(10, 10, 10, 0.08);
+  --hairline: rgba(10, 10, 10, 0.09);
   --hover-tint: rgba(10, 10, 10, 0.05);
 
-  --danger: #dc2626;
-  --danger-dot-soft: rgba(220, 38, 38, 0.22);
-  --danger-dot-strong: rgba(220, 38, 38, 0.36);
-  --danger-veil: rgba(220, 38, 38, 0.06);
-  --danger-core-veil: rgba(252, 242, 242, 0.72);
+  --danger: #b91c1c;
+  --danger-dot-soft: rgba(220, 38, 38, 0.24);
+  --danger-dot-strong: rgba(220, 38, 38, 0.38);
+  --danger-veil: rgba(254, 242, 242, 0.92);
+  --danger-core-veil: rgba(254, 242, 242, 0.94);
 
   --popover-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
 }
 
 .theme-dark {
   --bg: #040404;
-  --surface-veil: rgba(8, 8, 8, 0.68);
-  --surface-solid: #080808;
-  --surface-popover: rgba(10, 10, 10, 0.96);
+  --surface-veil: rgba(10, 10, 10, 0.89);
+  --surface-solid: #0a0a0a;
+  --surface-popover: rgba(12, 12, 12, 0.98);
 
-  --fg: #f5f5f5;
-  --fg-muted: #a6a6a6;
-  --fg-faint: #6e6e6e;
+  --fg: #f7f7f7;
+  --fg-muted: #b8b8b8;
+  --fg-faint: #8e8e8e;
 
   --inv-bg: #f5f5f5;
   --inv-fg: #050505;
 
-  /* Dot-field inks (luminous white stipple forming shapes out of pitch black) */
+  /* Dot-field inks (luminous white stipple sculpting edges out of pitch black) */
   --dot-soft: rgba(255, 255, 255, 0.11);
-  --dot-mid: rgba(255, 255, 255, 0.2);
-  --dot-btn: rgba(255, 255, 255, 0.3);
-  --dot-btn-hover: rgba(255, 255, 255, 0.42);
+  --dot-mid: rgba(255, 255, 255, 0.22);
+  --dot-btn: rgba(255, 255, 255, 0.32);
+  --dot-btn-hover: rgba(255, 255, 255, 0.44);
   --dot-strong: rgba(255, 255, 255, 0.36);
-  --dot-dense: rgba(255, 255, 255, 0.5);
+  --dot-dense: rgba(255, 255, 255, 0.50);
   --dot-dim: rgba(255, 255, 255, 0.15);
-  --dot-on-inv: rgba(5, 5, 5, 0.2);
-  --btn-core-veil: rgba(8, 8, 8, 0.82);
-  --btn-core-veil-hover: rgba(8, 8, 8, 0.68);
-  --badge-core-veil: rgba(8, 8, 8, 0.94);
+  --dot-on-inv: rgba(5, 5, 5, 0.10);
+  --btn-core-veil: rgba(10, 10, 10, 0.95);
+  --btn-core-veil-hover: rgba(10, 10, 10, 0.86);
+  --badge-core-veil: rgba(10, 10, 10, 0.96);
 
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hover-tint: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --hover-tint: rgba(255, 255, 255, 0.07);
 
-  --danger: #f87171;
-  --danger-dot-soft: rgba(248, 113, 113, 0.24);
-  --danger-dot-strong: rgba(248, 113, 113, 0.4);
-  --danger-veil: rgba(239, 68, 68, 0.09);
-  --danger-core-veil: rgba(24, 9, 9, 0.7);
+  --danger: #fca5a5;
+  --danger-dot-soft: rgba(248, 113, 113, 0.26);
+  --danger-dot-strong: rgba(248, 113, 113, 0.42);
+  --danger-veil: rgba(26, 10, 10, 0.92);
+  --danger-core-veil: rgba(26, 10, 10, 0.94);
 
   --popover-shadow: 0 20px 52px rgba(0, 0, 0, 0.8);
 }
@@ -173,10 +173,11 @@ input:focus-visible,
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(circle, var(--dot-mid) 1.05px, transparent 1.15px);
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.15px);
   background-size: 4.5px 4.5px;
-  -webkit-mask-image: radial-gradient(125% 110% at 15% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.14) 100%);
-  mask-image: radial-gradient(125% 110% at 15% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.14) 100%);
+  /* Sculpt the outer perimeter & corners in halftone dots while keeping the text core clean */
+  -webkit-mask-image: radial-gradient(ellipse 76% 72% at 46% 48%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 58%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: radial-gradient(ellipse 76% 72% at 46% 48%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 58%, rgba(0, 0, 0, 0.92) 100%);
 }
 
 .dm-framed > * {
@@ -413,11 +414,11 @@ input:focus-visible,
   opacity: 0.88;
 }
 
-/* Pure dot-cloud pill — NO border, formed strictly by a stipple cluster with clear readable core */
+/* Pure dot-cloud pill — NO border, stipple rim frames a clean high-contrast text core */
 .dm-btn-secondary {
   background-color: var(--surface-veil);
   background-image:
-    radial-gradient(ellipse 72% 68% at 50% 50%, var(--btn-core-veil) 0%, transparent 100%),
+    radial-gradient(ellipse 76% 72% at 50% 50%, var(--btn-core-veil) 0%, var(--btn-core-veil) 52%, transparent 100%),
     radial-gradient(circle, var(--dot-btn) 1px, transparent 1.12px);
   background-size: 100% 100%, 4px 4px;
   backdrop-filter: blur(8px);
@@ -427,25 +428,25 @@ input:focus-visible,
 
 .dm-btn-secondary:hover {
   background-image:
-    radial-gradient(ellipse 72% 68% at 50% 50%, var(--btn-core-veil-hover) 0%, transparent 100%),
+    radial-gradient(ellipse 76% 72% at 50% 50%, var(--btn-core-veil-hover) 0%, var(--btn-core-veil-hover) 46%, transparent 100%),
     radial-gradient(circle, var(--dot-btn-hover) 1.05px, transparent 1.18px);
   background-size: 100% 100%, 4px 4px;
 }
 
-/* Crimson stipple-cloud pill — NO border, red dots form the button itself */
+/* Crimson stipple-cloud pill — NO border, red stipple rim frames a crisp readable label */
 .dm-btn-danger {
   background-color: var(--danger-veil);
   background-image:
-    radial-gradient(ellipse 72% 68% at 50% 50%, var(--danger-core-veil) 0%, transparent 100%),
+    radial-gradient(ellipse 76% 72% at 50% 50%, var(--danger-core-veil) 0%, var(--danger-core-veil) 52%, transparent 100%),
     radial-gradient(circle, var(--danger-dot-soft) 1px, transparent 1.12px);
   background-size: 100% 100%, 4px 4px;
   color: var(--danger);
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .dm-btn-danger:hover {
   background-image:
-    radial-gradient(ellipse 72% 68% at 50% 50%, var(--danger-core-veil) 0%, transparent 100%),
+    radial-gradient(ellipse 76% 72% at 50% 50%, var(--danger-core-veil) 0%, var(--danger-core-veil) 46%, transparent 100%),
     radial-gradient(circle, var(--danger-dot-strong) 1.08px, transparent 1.2px);
   background-size: 100% 100%, 4px 4px;
 }
