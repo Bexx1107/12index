@@ -1,0 +1,1592 @@
+/* ==========================================================================
+   Pack 07 — Tactile Studio Stationery (2026)
+   Warm Parchment & Espresso Cardstock · Notched Folder Tabs · Ink Stamps
+   ZERO pills, ZERO generic rounded SaaS boxes — crisp 2-3px die-cut cardstock.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-xs: 2px;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Subtle woven cotton rag grain */
+  --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #141210;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  outline: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pane ::selection {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+input,
+textarea {
+  caret-color: var(--ink);
+}
+
+.pane {
+  scrollbar-color: var(--edge-strong) var(--desk);
+  scrollbar-width: thin;
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   THEMES — ARCHIVAL PARCHMENT (LIGHT) | ESPRESSO CARDSTOCK (DARK)
+   ========================================================================== */
+
+.theme-light {
+  --desk: #ebe4d5;
+  --card: #faf6ee;
+  --card-alt: #f2eadb;
+  --manila: #e5dcc9;
+  --manila-hover: #dcd1ba;
+
+  --ink: #1b1814;
+  --ink-muted: #554d42;
+  --ink-faint: #675f53;
+
+  --inv-bg: #1b1814;
+  --inv-fg: #faf6ee;
+
+  --edge: #cec4b1;
+  --edge-strong: #9c907c;
+  --rule: rgba(27, 24, 20, 0.13);
+
+  --stack-edge: rgba(68, 53, 30, 0.16);
+  --paper-shadow: rgba(34, 26, 14, 0.08);
+  --btn-ledge: rgba(11, 9, 7, 0.28);
+  --btn-ledge-soft: rgba(68, 53, 30, 0.14);
+
+  /* Editorial archival ink stamps (verified >= 4.5:1 AA contrast) */
+  --pine: #1c4e38;
+  --pine-bg: #e1ece4;
+  --ochre: #7a4f11;
+  --ochre-bg: #f4e8cd;
+  --ochre-card: #f5ecd6;
+  --slate: #274762;
+  --slate-bg: #e1e9f0;
+
+  /* Danger strictly vermilion/crimson */
+  --danger: #b52a24;
+  --danger-bg: #f8e3df;
+  --danger-edge: #d9827c;
+  --danger-ledge: #8c1e19;
+}
+
+.theme-dark {
+  --desk: #141210;
+  --card: #211e1a;
+  --card-alt: #27231e;
+  --manila: #2e2923;
+  --manila-hover: #38322b;
+
+  --ink: #f3ece0;
+  --ink-muted: #b6ac9c;
+  --ink-faint: #9c9284;
+
+  --inv-bg: #f3ece0;
+  --inv-fg: #171411;
+
+  --edge: #3a342c;
+  --edge-strong: #61574b;
+  --rule: rgba(243, 236, 224, 0.11);
+
+  --stack-edge: rgba(0, 0, 0, 0.42);
+  --paper-shadow: rgba(0, 0, 0, 0.48);
+  --btn-ledge: rgba(0, 0, 0, 0.52);
+  --btn-ledge-soft: rgba(0, 0, 0, 0.36);
+
+  /* Editorial archival ink stamps (warm dark inks) */
+  --pine: #76c19e;
+  --pine-bg: #1b2c24;
+  --ochre: #e3b462;
+  --ochre-bg: #2e2518;
+  --ochre-card: #282219;
+  --slate: #84b0d4;
+  --slate-bg: #1c2630;
+
+  /* Danger strictly vermilion/crimson */
+  --danger: #f06d67;
+  --danger-bg: #301b1a;
+  --danger-edge: #8a3834;
+  --danger-ledge: #241010;
+}
+
+/* ==========================================================================
+   SPLIT LAYOUT
+   ========================================================================== */
+
+.split-root {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.pane {
+  position: relative;
+  color: var(--ink);
+  background-color: var(--desk);
+  background-image: var(--paper-grain);
+}
+
+.pane.theme-light {
+  border-right: 1px solid var(--edge);
+}
+
+.pane-inner {
+  padding: 26px 36px 88px;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pane-index {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-radius: var(--r-xs);
+}
+
+.pane-meta {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.pane-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Section Label — Archival Index Header with Ruled Line */
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ==========================================================================
+   PHYSICAL CARDSTOCK SURFACE HELPER
+   ========================================================================== */
+
+.st-sheet {
+  background-color: var(--card);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+  box-shadow: 0 2px 4px -1px var(--stack-edge), 0 8px 18px -4px var(--paper-shadow);
+}
+
+.theme-dark .st-sheet {
+  box-shadow: inset 0 1px 0 rgba(243, 236, 224, 0.06), 0 2px 4px -1px var(--stack-edge), 0 8px 20px -4px var(--paper-shadow);
+}
+
+.st-stacked {
+  box-shadow:
+    0 4px 10px -2px var(--stack-edge),
+    0 12px 26px -6px var(--paper-shadow);
+}
+
+/* ==========================================================================
+   01 · NAVIGATION (Physical Notched Folder Tabs — Zero Pills!)
+   ========================================================================== */
+
+.st-nav-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--edge-strong);
+  padding-bottom: 0;
+}
+
+.st-folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.st-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--manila);
+  border: 1px solid var(--edge);
+  border-bottom: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: -1px;
+  transition: background 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+}
+
+.st-tab:hover {
+  background: var(--manila-hover);
+  color: var(--ink);
+}
+
+.st-tab.is-active {
+  height: 38px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--edge-strong);
+  border-width: 1.5px;
+  border-bottom: 2px solid var(--card);
+  z-index: 2;
+}
+
+.st-tab:active {
+  transform: translateY(1px);
+}
+
+.st-nav-search {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 5px;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--edge-strong);
+  box-shadow: 0 2px 4px -1px var(--btn-ledge-soft);
+  color: var(--ink);
+  transition: background 140ms var(--ease), transform 100ms var(--ease), box-shadow 100ms var(--ease);
+  flex-shrink: 0;
+}
+
+.st-nav-search:hover {
+  background: var(--card-alt);
+}
+
+.st-nav-search:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px var(--btn-ledge-soft);
+}
+
+/* ==========================================================================
+   02 · ACTION BUTTONS & ICONS (Die-Cut Letterpress Cardstock + Square Tiles)
+   ========================================================================== */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background 140ms var(--ease), transform 100ms var(--ease), box-shadow 100ms var(--ease), color 140ms var(--ease);
+}
+
+.st-btn-primary {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border: 1px solid var(--inv-bg);
+  box-shadow: 0 2px 4px -1px var(--btn-ledge);
+}
+
+.st-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.st-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px var(--btn-ledge);
+}
+
+.st-btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--edge-strong);
+  box-shadow: 0 2px 4px -1px var(--btn-ledge-soft);
+}
+
+.st-btn-secondary:hover {
+  background: var(--card-alt);
+}
+
+.st-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px var(--btn-ledge-soft);
+}
+
+.st-btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-edge);
+  box-shadow: 0 2px 4px -1px rgba(181, 42, 36, 0.16);
+}
+
+.st-btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+  box-shadow: 0 2px 6px -1px rgba(181, 42, 36, 0.34);
+}
+
+.st-btn-danger:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.st-btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+}
+
+.st-btn-ghost:hover {
+  color: var(--ink);
+  background: var(--manila);
+  border-color: var(--edge);
+}
+
+.st-btn-sm {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.st-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--manila);
+  border: 1px dashed var(--edge-strong);
+  color: var(--ink-faint);
+  box-shadow: none;
+}
+
+/* Die-cut square icon tiles (NOT circles!) */
+.st-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--edge-strong);
+  box-shadow: 0 2px 4px -1px var(--btn-ledge-soft);
+  color: var(--ink);
+  transition: background 140ms var(--ease), color 140ms var(--ease), transform 100ms var(--ease), box-shadow 100ms var(--ease);
+}
+
+.st-icon-btn:hover {
+  background: var(--manila);
+}
+
+.st-icon-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px var(--btn-ledge-soft);
+}
+
+.st-icon-btn.is-danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-edge);
+  box-shadow: 0 2px 4px -1px rgba(181, 42, 36, 0.16);
+}
+
+.st-icon-btn.is-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+/* ==========================================================================
+   03 · INPUTS & CONTROLS (Stationery Form Box, Folder Switcher, Brass Toggles, Ruler Slider)
+   ========================================================================== */
+
+.st-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.st-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-faint);
+  pointer-events: none;
+  display: flex;
+}
+
+.st-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--edge-strong);
+  border-bottom: 2px solid var(--edge-strong);
+  color: var(--ink);
+  font-size: 13px;
+  transition: border-color 140ms var(--ease), background 140ms var(--ease);
+}
+
+.st-input.has-icon {
+  padding-left: 36px;
+}
+
+.st-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.st-input:focus {
+  border-color: var(--ink);
+  border-bottom-color: var(--ink);
+  outline: none;
+}
+
+.st-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Control — Archival Divider Tabs */
+.st-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--manila);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--r-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.st-seg-btn {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: var(--r-xs);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+
+.st-seg-btn:hover {
+  color: var(--ink);
+}
+
+.st-seg-btn.is-active {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 0 var(--edge-strong);
+}
+
+/* Square Slide Toggles (Zero Pills!) */
+.st-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--r-xs);
+  background: var(--manila);
+  border: 1px solid var(--edge-strong);
+  transition: background 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.st-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 1.5px;
+  background: var(--card);
+  border: 1px solid var(--edge-strong);
+  transition: transform 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.st-toggle[aria-checked='true'] {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+
+.st-toggle[aria-checked='true']::after {
+  transform: translateX(20px);
+  background: #faf6ee;
+  border-color: transparent;
+}
+
+/* Architectural Ruler Slider */
+.st-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.st-slider-wrap {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.st-slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-radius: 1px;
+  background-color: var(--manila);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Crect x='0' y='2' width='1' height='4' fill='%239c907c' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  border: 1px solid var(--edge);
+  pointer-events: none;
+}
+
+.st-slider-fill {
+  position: absolute;
+  left: 0;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--ochre);
+  pointer-events: none;
+}
+
+.st-slider {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  touch-action: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.st-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--inv-bg);
+  border: 1.5px solid var(--card);
+  box-shadow: 0 2px 4px var(--paper-shadow);
+  transition: transform 120ms var(--ease);
+}
+
+.st-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.st-slider-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  min-width: 38px;
+  text-align: right;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   04 · CARDS (Index Cards with Archival Ink Stamps & Ruled Progress)
+   ========================================================================== */
+
+.st-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.st-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.st-card-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Rectangular Rubber-Ink Stamp Badges */
+.st-stamp {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.st-stamp-pine {
+  color: var(--pine);
+  background: var(--pine-bg);
+}
+
+.st-stamp-ochre {
+  color: var(--ochre);
+  background: var(--ochre-bg);
+}
+
+.st-stamp-slate {
+  color: var(--slate);
+  background: var(--slate-bg);
+}
+
+.st-stamp-muted {
+  color: var(--ink-muted);
+  background: var(--manila);
+  border-color: var(--edge-strong);
+}
+
+.st-metric {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.st-card-sub {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.st-progress {
+  height: 7px;
+  border-radius: 1px;
+  background: var(--manila);
+  border: 1px solid var(--edge);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.st-progress-bar {
+  height: 100%;
+  background: var(--pine);
+}
+
+.st-card-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.st-card-wide-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.st-card-wide-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.st-card-wide-desc {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   05 · DIALOG SHEET & CONTEXT MENU
+   ========================================================================== */
+
+.st-split-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.st-dialog {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-dialog-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.st-dialog-body {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.st-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.st-menu {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  transition: background 120ms var(--ease);
+}
+
+.st-menu-item:hover {
+  background: var(--manila);
+}
+
+.st-menu-sep {
+  height: 1px;
+  background: var(--rule);
+  margin: 4px 6px;
+}
+
+.st-menu-item.is-danger {
+  color: var(--danger);
+}
+
+.st-menu-item.is-danger:hover {
+  background: var(--danger-bg);
+}
+
+/* ==========================================================================
+   06 · HEADER & BREADCRUMBS (Archival Folder Spine Bar)
+   ========================================================================== */
+
+.st-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+}
+
+.st-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.st-header-search-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--manila);
+  border: 1px solid var(--edge-strong);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.st-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-crumbs .sep {
+  color: var(--ink-faint);
+}
+
+.st-crumbs strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.st-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.st-avatar-tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border-radius: var(--r-xs);
+  background: var(--manila);
+  border: 1px solid var(--edge-strong);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   07 · SIDEBAR RAIL & ACCORDION
+   ========================================================================== */
+
+.st-rail-grid {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.st-rail {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.st-rail-heading {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  padding: 2px 8px 8px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4px;
+}
+
+.st-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+
+.st-rail-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-rail-item:hover {
+  color: var(--ink);
+  background: var(--card-alt);
+}
+
+.st-rail-item.is-active {
+  background: var(--manila);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--edge-strong);
+}
+
+.st-rail-item.is-active .ico {
+  color: var(--pine);
+}
+
+.st-rail-count {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.st-accordion {
+  overflow: hidden;
+}
+
+.st-acc-item + .st-acc-item {
+  border-top: 1px solid var(--rule);
+}
+
+.st-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  transition: background 120ms var(--ease);
+}
+
+.st-acc-trigger:hover {
+  background: var(--card-alt);
+}
+
+.st-acc-chevron {
+  display: inline-flex;
+  color: var(--ink-muted);
+  transition: transform 180ms var(--ease);
+}
+
+.st-acc-item[data-open='true'] .st-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.st-acc-panel {
+  display: none;
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.st-acc-item[data-open='true'] .st-acc-panel {
+  display: block;
+}
+
+/* ==========================================================================
+   08 · DATA TABLE (Studio Archival Ledger)
+   ========================================================================== */
+
+.st-table-wrap {
+  overflow: hidden;
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.st-table th {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--manila);
+  border-bottom: 1.5px solid var(--edge-strong);
+}
+
+.st-table td {
+  padding: 11px 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.st-table tr:last-child td {
+  border-bottom: none;
+}
+
+.st-table tbody tr:hover td {
+  background: var(--card-alt);
+}
+
+.st-table-muted {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.st-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   09 · FORM FIELDS (Custom Non-Native Dropdown + Live Space Validation)
+   ========================================================================== */
+
+.st-form-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.st-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.field:has(.st-dropdown[data-open='true']) {
+  z-index: 50;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.st-input-field {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--r-xs);
+  background: var(--card-alt);
+  border: 1px solid var(--edge-strong);
+  border-bottom: 2px solid var(--edge-strong);
+  color: var(--ink);
+  font-size: 13px;
+  transition: border-color 140ms var(--ease), background 140ms var(--ease);
+}
+
+.st-input-field:focus {
+  background: var(--card);
+  border-color: var(--ink);
+  outline: none;
+}
+
+.st-input-field.is-error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+/* Custom Dropdown */
+.st-dropdown {
+  position: relative;
+}
+
+.st-dropdown-btn {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--r-xs);
+  background: var(--card-alt);
+  border: 1px solid var(--edge-strong);
+  border-bottom: 2px solid var(--edge-strong);
+  color: var(--ink);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 140ms var(--ease), background 140ms var(--ease);
+}
+
+.st-dropdown-btn:hover,
+.st-dropdown[data-open='true'] .st-dropdown-btn {
+  background: var(--card);
+  border-color: var(--ink);
+}
+
+.st-dropdown-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  padding: 4px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 10px -2px var(--stack-edge), 0 14px 28px -4px var(--paper-shadow);
+  z-index: 60;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-dropdown[data-open='true'] .st-dropdown-list {
+  display: flex;
+}
+
+.st-dropdown-opt {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+
+.st-dropdown-opt:hover {
+  background: var(--manila);
+  color: var(--ink);
+}
+
+.st-dropdown-opt.is-selected {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  font-weight: 600;
+}
+
+/* Checkboxes */
+.st-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.st-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.st-check-box {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-xs);
+  background: var(--card);
+  border: 1.5px solid var(--edge-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--inv-fg);
+  transition: background 120ms var(--ease), border-color 120ms var(--ease);
+  flex-shrink: 0;
+}
+
+.st-check-label:hover .st-check-box {
+  border-color: var(--ink);
+}
+
+.st-check-label[data-checked='true'] .st-check-box {
+  background: var(--inv-bg);
+  border-color: var(--inv-bg);
+}
+
+/* ==========================================================================
+   10 · TOAST & STATUS BANNER (Archival Slips)
+   ========================================================================== */
+
+.st-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.st-toast-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.st-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.st-banner-text {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   11 · PRICING CARDS (Double-Stacked Studio Folio Cards)
+   ========================================================================== */
+
+.st-pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.st-price-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.st-price-card.is-featured {
+  background-color: var(--ochre-card);
+  border-color: var(--ochre);
+}
+
+.st-price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.st-price-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.st-price-val {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.st-price-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.st-price-period {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.st-price-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.st-price-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-price-list li::before {
+  content: '—';
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.st-price-card.is-featured .st-price-list li::before {
+  color: var(--ochre);
+}
+
+/* ==========================================================================
+   12 · SKELETON LOADER (Archival Paper-Strip Shimmer)
+   ========================================================================== */
+
+.st-skel-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.st-skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.st-skel-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+@keyframes stPaperSweep {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.st-skel-bar {
+  border-radius: var(--r-xs);
+  background: linear-gradient(
+    90deg,
+    var(--manila) 25%,
+    var(--card-alt) 50%,
+    var(--manila) 75%
+  );
+  background-size: 220% 100%;
+  border: 1px solid var(--edge);
+  animation: stPaperSweep 1.7s ease-in-out infinite;
+}
+
+.st-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.st-skel-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.st-skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-loaded-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-xs);
+  background: var(--card-alt);
+  border: 1px solid var(--edge);
+}
+
+.st-loaded-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-loaded-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.st-loaded-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Icons */
+.ico {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-skel-bar {
+    animation: none;
+    background: var(--manila);
+  }
+  .st-btn,
+  .st-icon-btn,
+  .st-tab,
+  .st-toggle::after,
+  .st-acc-chevron {
+    transition-duration: 80ms;
+  }
+}
+
+@media (max-width: 1080px) {
+  .split-root {
+    grid-template-columns: 1fr;
+  }
+  .pane.theme-light {
+    border-right: none;
+    border-bottom: 1px solid var(--edge);
+  }
+}

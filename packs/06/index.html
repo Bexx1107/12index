@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 · Dot Matrix — Light & Dark Component Kit</title>
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="split-root">
+      <!-- LEFT: LIGHT PANE -->
+      <section class="pane theme-light" data-pane="light">
+        <canvas class="pane-bg-canvas" data-dot-canvas="light" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">06</span>
+              <span>Dot Matrix · Light</span>
+            </div>
+            <div class="pane-meta">STIPPLE · 1PX · POINT-CLOUD</div>
+          </header>
+          <div class="pane-content" id="mount-light"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: DARK PANE -->
+      <section class="pane theme-dark" data-pane="dark">
+        <canvas class="pane-bg-canvas" data-dot-canvas="dark" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">06</span>
+              <span>Dot Matrix · Dark</span>
+            </div>
+            <div class="pane-meta">STIPPLE · 1PX · POINT-CLOUD</div>
+          </header>
+          <div class="pane-content" id="mount-dark"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./dot-canvas.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

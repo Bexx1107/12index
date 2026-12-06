@@ -1,0 +1,1655 @@
+/* ==========================================================================
+   Pack 06 — Dot Field / Halftone Stipple UI (2026)
+   ZERO dotted borders — every component is sculpted purely out of dot density.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-sans: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #040404;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  outline: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   THEMES — PURE STIPPLE DENSITY (NO DOTTED BORDERS)
+   ========================================================================== */
+
+.theme-light {
+  --bg: #f6f6f4;
+  --surface-veil: rgba(246, 246, 244, 0.72);
+  --surface-solid: #f6f6f4;
+  --surface-popover: rgba(248, 248, 246, 0.96);
+
+  --fg: #0a0a0a;
+  --fg-muted: #505050;
+  --fg-faint: #7b7b7b;
+
+  --inv-bg: #0a0a0a;
+  --inv-fg: #f6f6f4;
+
+  /* Dot-field inks (these literally form the shapes!) */
+  --dot-soft: rgba(10, 10, 10, 0.11);
+  --dot-mid: rgba(10, 10, 10, 0.2);
+  --dot-btn: rgba(10, 10, 10, 0.28);
+  --dot-btn-hover: rgba(10, 10, 10, 0.38);
+  --dot-strong: rgba(10, 10, 10, 0.34);
+  --dot-dense: rgba(10, 10, 10, 0.48);
+  --dot-dim: rgba(10, 10, 10, 0.14);
+  --dot-on-inv: rgba(246, 246, 244, 0.22);
+  --btn-core-veil: rgba(246, 246, 244, 0.82);
+  --btn-core-veil-hover: rgba(246, 246, 244, 0.68);
+  --badge-core-veil: rgba(246, 246, 244, 0.94);
+
+  --hairline: rgba(10, 10, 10, 0.08);
+  --hover-tint: rgba(10, 10, 10, 0.05);
+
+  --danger: #dc2626;
+  --danger-dot-soft: rgba(220, 38, 38, 0.22);
+  --danger-dot-strong: rgba(220, 38, 38, 0.36);
+  --danger-veil: rgba(220, 38, 38, 0.06);
+  --danger-core-veil: rgba(252, 242, 242, 0.72);
+
+  --popover-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+}
+
+.theme-dark {
+  --bg: #040404;
+  --surface-veil: rgba(8, 8, 8, 0.68);
+  --surface-solid: #080808;
+  --surface-popover: rgba(10, 10, 10, 0.96);
+
+  --fg: #f5f5f5;
+  --fg-muted: #a6a6a6;
+  --fg-faint: #6e6e6e;
+
+  --inv-bg: #f5f5f5;
+  --inv-fg: #050505;
+
+  /* Dot-field inks (luminous white stipple forming shapes out of pitch black) */
+  --dot-soft: rgba(255, 255, 255, 0.11);
+  --dot-mid: rgba(255, 255, 255, 0.2);
+  --dot-btn: rgba(255, 255, 255, 0.3);
+  --dot-btn-hover: rgba(255, 255, 255, 0.42);
+  --dot-strong: rgba(255, 255, 255, 0.36);
+  --dot-dense: rgba(255, 255, 255, 0.5);
+  --dot-dim: rgba(255, 255, 255, 0.15);
+  --dot-on-inv: rgba(5, 5, 5, 0.2);
+  --btn-core-veil: rgba(8, 8, 8, 0.82);
+  --btn-core-veil-hover: rgba(8, 8, 8, 0.68);
+  --badge-core-veil: rgba(8, 8, 8, 0.94);
+
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hover-tint: rgba(255, 255, 255, 0.06);
+
+  --danger: #f87171;
+  --danger-dot-soft: rgba(248, 113, 113, 0.24);
+  --danger-dot-strong: rgba(248, 113, 113, 0.4);
+  --danger-veil: rgba(239, 68, 68, 0.09);
+  --danger-core-veil: rgba(24, 9, 9, 0.7);
+
+  --popover-shadow: 0 20px 52px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   CORE STIPPLE SCULPTING ENGINE
+   Every major surface gets an internal halftone dot-field overlay (`::before`)
+   that is masked with a smooth radial/linear gradient so the DOTS THEMSELVES
+   form the volume, lighting, and silhouette of the component.
+   ========================================================================== */
+
+.dm-card,
+.dm-dialog,
+.dm-menu,
+.dm-rail,
+.dm-accordion,
+.dm-table-wrap,
+.dm-form-card,
+.dm-price-card,
+.dm-skel-card,
+.dm-banner,
+.dm-toast,
+.dm-nav,
+.dm-header-bar,
+.dm-seg {
+  position: relative;
+  background-color: var(--surface-veil);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* Pure subtle shadow/dot-field silhouette — NO dotted borders */
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* Halftone dot-cloud sculpting inside cards, dialogs, menus, panels */
+.dm-framed {
+  overflow: hidden;
+}
+
+.dm-framed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, var(--dot-mid) 1.05px, transparent 1.15px);
+  background-size: 4.5px 4.5px;
+  -webkit-mask-image: radial-gradient(125% 110% at 15% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.14) 100%);
+  mask-image: radial-gradient(125% 110% at 15% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.dm-framed > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   SPLIT LAYOUT & STICKY 100VH POINT-CLOUD CANVAS
+   ========================================================================== */
+
+.split-root {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.pane {
+  position: relative;
+  color: var(--fg);
+  background: var(--bg);
+  overflow: clip;
+  padding: 0;
+}
+
+.pane.theme-light {
+  border-right: 1px solid var(--hairline);
+}
+
+.pane-bg-canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: -100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pane-inner {
+  position: relative;
+  z-index: 1;
+  padding: 26px 36px 88px;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.pane-index {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--r-xs);
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.15px);
+  background-size: 4px 4px;
+}
+
+.pane-meta {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.pane-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Section Label */
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   01 · NAVIGATION (Dot-Field Pill)
+   ========================================================================== */
+
+.dm-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dm-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+}
+
+.dm-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: background 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.dm-nav-item:hover {
+  color: var(--fg);
+  background-image:
+    radial-gradient(ellipse 75% 70% at 50% 50%, var(--btn-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+.dm-nav-item.is-active {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-nav-item:active {
+  transform: scale(0.96);
+}
+
+.dm-nav-search {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-veil);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--btn-core-veil) 0%, var(--btn-core-veil) 42%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+  backdrop-filter: blur(10px);
+  color: var(--fg);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.dm-nav-search:hover {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-nav-search:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   02 · ACTION BUTTONS & ICONS (Formed purely out of dot clusters!)
+   ========================================================================== */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition:
+    background 160ms var(--ease),
+    color 160ms var(--ease),
+    opacity 160ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.dm-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Solid high-contrast pill with subtle internal halftone sheen */
+.dm-btn-primary {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-btn-primary:hover {
+  opacity: 0.88;
+}
+
+/* Pure dot-cloud pill — NO border, formed strictly by a stipple cluster with clear readable core */
+.dm-btn-secondary {
+  background-color: var(--surface-veil);
+  background-image:
+    radial-gradient(ellipse 72% 68% at 50% 50%, var(--btn-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 1px, transparent 1.12px);
+  background-size: 100% 100%, 4px 4px;
+  backdrop-filter: blur(8px);
+  color: var(--fg);
+  font-weight: 550;
+}
+
+.dm-btn-secondary:hover {
+  background-image:
+    radial-gradient(ellipse 72% 68% at 50% 50%, var(--btn-core-veil-hover) 0%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn-hover) 1.05px, transparent 1.18px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+/* Crimson stipple-cloud pill — NO border, red dots form the button itself */
+.dm-btn-danger {
+  background-color: var(--danger-veil);
+  background-image:
+    radial-gradient(ellipse 72% 68% at 50% 50%, var(--danger-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--danger-dot-soft) 1px, transparent 1.12px);
+  background-size: 100% 100%, 4px 4px;
+  color: var(--danger);
+  font-weight: 550;
+}
+
+.dm-btn-danger:hover {
+  background-image:
+    radial-gradient(ellipse 72% 68% at 50% 50%, var(--danger-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--danger-dot-strong) 1.08px, transparent 1.2px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+.dm-btn-ghost {
+  background: transparent;
+  color: var(--fg-muted);
+}
+
+.dm-btn-ghost:hover {
+  color: var(--fg);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4px 4px;
+}
+
+.dm-btn-sm {
+  height: 30px;
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+
+.dm-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  background-image: radial-gradient(circle, var(--dot-soft) 0.9px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--fg-faint);
+}
+
+/* Circular dot-cloud icon buttons — crisp cleared core at rest, solid high-contrast invert on hover */
+.dm-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-veil);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--btn-core-veil) 0%, var(--btn-core-veil) 42%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+  backdrop-filter: blur(8px);
+  color: var(--fg);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.dm-icon-btn:hover {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-icon-btn.is-danger {
+  color: var(--danger);
+  background-color: var(--danger-veil);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--danger-core-veil) 0%, var(--danger-core-veil) 42%, transparent 100%),
+    radial-gradient(circle, var(--danger-dot-soft) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+.dm-icon-btn.is-danger:hover {
+  background-color: var(--danger);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: #ffffff;
+}
+
+.dm-icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   03 · INPUTS & CONTROLS
+   ========================================================================== */
+
+.dm-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dm-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.dm-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  display: flex;
+  z-index: 2;
+}
+
+.dm-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-veil);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+  backdrop-filter: blur(8px);
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+  font-size: 13px;
+  transition: background-image 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+.dm-input.has-icon {
+  padding-left: 38px;
+}
+
+.dm-input::placeholder {
+  color: var(--fg-faint);
+}
+
+.dm-input:focus {
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  box-shadow: inset 0 0 0 1px var(--dot-strong);
+  outline: none;
+}
+
+.dm-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Control */
+.dm-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+  gap: 2px;
+}
+
+.dm-seg-btn {
+  height: 30px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+
+.dm-seg-btn:hover {
+  color: var(--fg);
+}
+
+.dm-seg-btn.is-active {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+/* Toggle Switches (Stipple Pill Track + Pure Dot Knob) */
+.dm-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dm-toggle {
+  position: relative;
+  width: 46px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-veil);
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  background-size: 4px 4px;
+  transition: background 180ms var(--ease);
+}
+
+.dm-toggle::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--fg-muted);
+  transition: transform 180ms var(--ease), background 180ms var(--ease);
+}
+
+.dm-toggle[aria-checked='true'] {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+}
+
+.dm-toggle[aria-checked='true']::after {
+  transform: translateX(22px);
+  background: var(--inv-fg);
+}
+
+/* Halftone Ribbon Slider */
+.dm-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dm-slider-wrap {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.dm-slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--dot-dim) 1.25px, transparent 1.4px);
+  background-size: 5px 4px;
+  pointer-events: none;
+}
+
+.dm-slider-fill {
+  position: absolute;
+  left: 0;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--fg) 1.45px, transparent 1.6px);
+  background-size: 5px 4px;
+  pointer-events: none;
+}
+
+.dm-slider {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.dm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--inv-bg);
+  box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 4.5px var(--dot-strong);
+  transition: transform 120ms var(--ease);
+}
+
+.dm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.dm-slider-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   04 · CARDS (Sculpted Halftone Volume)
+   ========================================================================== */
+
+.dm-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dm-card {
+  padding: 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dm-card-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+.dm-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  background-color: var(--surface-solid);
+  background-image:
+    radial-gradient(ellipse 84% 78% at 50% 50%, var(--badge-core-veil) 0%, var(--badge-core-veil) 58%, transparent 100%),
+    radial-gradient(circle, var(--dot-mid) 0.9px, transparent 1.05px);
+  background-size: 100% 100%, 4px 4px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+}
+
+.dm-badge-inv {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-metric {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.dm-card-sub {
+  font-size: 12px;
+  color: var(--fg-faint);
+}
+
+/* Dense 2-row dot-matrix progress bar */
+.dm-dot-progress {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 4px;
+  padding-top: 6px;
+}
+
+.dm-dot-cell {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot-dim);
+}
+
+.dm-dot-cell.is-lit {
+  background: var(--fg);
+}
+
+.dm-card-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dm-card-wide-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dm-card-wide-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.dm-card-wide-desc {
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   05 · DIALOG SHEET & CONTEXT MENU
+   ========================================================================== */
+
+.dm-split-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.dm-dialog {
+  padding: 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-dialog-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.dm-dialog-body {
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+
+.dm-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.dm-menu {
+  padding: 6px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  text-align: left;
+  transition: background 140ms var(--ease);
+}
+
+.dm-menu-item:hover {
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 50%, var(--btn-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+.dm-menu-sep {
+  height: 1px;
+  background: var(--hairline);
+  margin: 4px 8px;
+}
+
+.dm-menu-item.is-danger {
+  color: var(--danger);
+}
+
+.dm-menu-item.is-danger:hover {
+  background-image: radial-gradient(circle, var(--danger-dot-soft) 1px, transparent 1.1px);
+  background-size: 4px 4px;
+}
+
+/* ==========================================================================
+   06 · HEADER & BREADCRUMBS
+   ========================================================================== */
+
+.dm-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 10px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+}
+
+.dm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dm-header-search-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  background-size: 3.5px 3.5px;
+  color: var(--fg);
+  flex-shrink: 0;
+}
+
+.dm-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm-crumbs .sep {
+  color: var(--fg-faint);
+}
+
+.dm-crumbs strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.dm-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dm-avatar-pill {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-solid);
+  background-image:
+    radial-gradient(ellipse 84% 78% at 50% 50%, var(--badge-core-veil) 0%, var(--badge-core-veil) 58%, transparent 100%),
+    radial-gradient(circle, var(--dot-mid) 0.9px, transparent 1.05px);
+  background-size: 100% 100%, 4px 4px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   07 · SIDEBAR RAIL & ACCORDION
+   ========================================================================== */
+
+.dm-rail-grid {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.dm-rail {
+  padding: 12px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 5px 5px;
+}
+
+.dm-rail-heading {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+  padding: 2px 8px 6px;
+}
+
+.dm-rail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+
+.dm-rail-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dm-rail-item:hover {
+  color: var(--fg);
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 50%, var(--btn-core-veil) 0%, transparent 100%),
+    radial-gradient(circle, var(--dot-btn) 0.95px, transparent 1.1px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+.dm-rail-item.is-active {
+  background-color: var(--inv-bg);
+  background-image: radial-gradient(circle, var(--dot-on-inv) 0.9px, transparent 1px);
+  background-size: 3.5px 3.5px;
+  color: var(--inv-fg);
+}
+
+.dm-rail-count {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.dm-accordion {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 5px 5px;
+}
+
+.dm-acc-item + .dm-acc-item {
+  border-top: 1px solid var(--hairline);
+}
+
+.dm-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  text-align: left;
+  transition: background 140ms var(--ease);
+}
+
+.dm-acc-trigger:hover {
+  background: var(--hover-tint);
+}
+
+.dm-acc-chevron {
+  display: inline-flex;
+  color: var(--fg-muted);
+  transition: transform 180ms var(--ease);
+}
+
+.dm-acc-item[data-open='true'] .dm-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.dm-acc-panel {
+  display: none;
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+.dm-acc-item[data-open='true'] .dm-acc-panel {
+  display: block;
+}
+
+/* ==========================================================================
+   08 · DATA TABLE (Stipple Row Highlighting)
+   ========================================================================== */
+
+.dm-table-wrap {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 5.5px 5.5px;
+}
+
+.dm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dm-table th {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dm-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--fg);
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+.dm-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dm-table tbody tr:hover td {
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  background-size: 4px 4px;
+}
+
+.dm-table-muted {
+  color: var(--fg-muted);
+  font-size: 12.5px;
+}
+
+.dm-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.dm-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  background-color: var(--surface-solid);
+  background-image:
+    radial-gradient(ellipse 84% 78% at 50% 50%, var(--badge-core-veil) 0%, var(--badge-core-veil) 58%, transparent 100%),
+    radial-gradient(circle, var(--dot-mid) 0.9px, transparent 1.05px);
+  background-size: 100% 100%, 4px 4px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+}
+
+.dm-status-chip.is-paused {
+  color: var(--fg-muted);
+  background-color: var(--surface-solid);
+  background-image:
+    radial-gradient(ellipse 84% 78% at 50% 50%, var(--badge-core-veil) 0%, var(--badge-core-veil) 58%, transparent 100%),
+    radial-gradient(circle, var(--dot-soft) 0.9px, transparent 1.05px);
+  background-size: 100% 100%, 4px 4px;
+}
+
+/* ==========================================================================
+   09 · FORM FIELDS (Custom Non-Native Dropdown + Live Space Validation)
+   ========================================================================== */
+
+.dm-form-card {
+  padding: 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Override overflow:hidden from .dm-framed so popover dropdown never clips */
+  overflow: visible !important;
+}
+
+.dm-form-card::before {
+  border-radius: var(--r-md);
+}
+
+.dm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dm-form-grid:has(.dm-dropdown[data-open='true']) {
+  position: relative;
+  z-index: 60;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.field:has(.dm-dropdown[data-open='true']) {
+  z-index: 50;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+.dm-input-rect {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-veil);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+  font-size: 13px;
+  transition: background-image 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.dm-input-rect:focus {
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  box-shadow: inset 0 0 0 1px var(--dot-strong);
+  outline: none;
+}
+
+.dm-input-rect.is-error {
+  background-color: var(--danger-veil);
+  background-image: radial-gradient(circle, var(--danger-dot-soft) 1px, transparent 1.1px);
+  box-shadow: inset 0 0 0 1px var(--danger-dot-strong);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+/* Custom Dropdown */
+.dm-dropdown {
+  position: relative;
+}
+
+.dm-dropdown-btn {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-veil);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--fg);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-image 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.dm-dropdown-btn:hover,
+.dm-dropdown[data-open='true'] .dm-dropdown-btn {
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  box-shadow: inset 0 0 0 1px var(--dot-strong);
+}
+
+.dm-dropdown-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 5px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-popover);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--popover-shadow), inset 0 0 0 1px var(--hairline);
+  z-index: 60;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dm-dropdown[data-open='true'] .dm-dropdown-list {
+  display: flex;
+}
+
+.dm-dropdown-opt {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+
+.dm-dropdown-opt:hover {
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.1px);
+  background-size: 4px 4px;
+  color: var(--fg);
+}
+
+.dm-dropdown-opt.is-selected {
+  background-color: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+/* Checkboxes */
+.dm-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.dm-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--fg);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dm-check-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--surface-solid);
+  border: 1.5px solid var(--dot-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--inv-fg);
+  transition: background 140ms var(--ease), border-color 140ms var(--ease);
+  flex-shrink: 0;
+}
+
+.dm-check-label:hover .dm-check-box {
+  border-color: var(--fg);
+}
+
+.dm-check-label[data-checked='true'] .dm-check-box {
+  background-color: var(--inv-bg);
+  border-color: var(--inv-bg);
+}
+
+/* ==========================================================================
+   10 · TOAST & STATUS BANNER
+   ========================================================================== */
+
+.dm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dm-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--dot-soft) 1px, transparent 1.1px);
+  background-size: 4.5px 4.5px;
+}
+
+.dm-toast-text {
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.dm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--r-md);
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.15px);
+  background-size: 5px 5px;
+}
+
+.dm-banner-text {
+  font-size: 13px;
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   11 · PRICING CARDS (Halftone Crest on Featured Card)
+   ========================================================================== */
+
+.dm-pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dm-price-card {
+  padding: 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Featured Pro card: rich diagonal halftone stipple wave forming the card body */
+.dm-price-card.is-featured::before {
+  background-image: radial-gradient(circle, var(--dot-strong) 1.25px, transparent 1.35px);
+  background-size: 4.5px 4.5px;
+  -webkit-mask-image: linear-gradient(145deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
+  mask-image: linear-gradient(145deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.16) 100%);
+}
+
+.dm-price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dm-price-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.dm-price-val {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dm-price-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.dm-price-period {
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.dm-price-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.dm-price-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dm-price-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   12 · SKELETON LOADER (Pure Dot Clouds — No Box Outlines)
+   ========================================================================== */
+
+.dm-skel-card {
+  padding: 20px;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dm-skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dm-skel-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+@keyframes dmDotPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.dm-skel-bar {
+  border-radius: var(--r-pill);
+  background-image: radial-gradient(circle, var(--fg) 1.3px, transparent 1.45px);
+  background-size: 5px 5px;
+  animation: dmDotPulse 1.5s ease-in-out infinite;
+}
+
+.dm-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dm-skel-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dm-skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dm-loaded-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background-image: radial-gradient(circle, var(--dot-mid) 1px, transparent 1.15px);
+  background-size: 4.5px 4.5px;
+}
+
+.dm-loaded-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dm-loaded-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.dm-loaded-sub {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* Icons */
+.ico {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+  .split-root {
+    grid-template-columns: 1fr;
+  }
+  .pane.theme-light {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+}

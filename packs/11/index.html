@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11 · Frutiger Aero / Vista Glass — Light &amp; Dark Component Kit</title>
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="split-root">
+      <!-- LEFT: DAYLIGHT AERO GLASS (LIGHT) -->
+      <section class="pane theme-light" data-pane="light">
+        <canvas class="pane-bg-canvas" data-aero-bg="light" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">11</span>
+              <span>Frutiger Aero · Daylight Glass</span>
+            </div>
+            <div class="pane-meta">VISTA · BEVEL · GLOSS</div>
+          </header>
+          <div class="pane-content" id="mount-light"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: MIDNIGHT AURORA GLASS (DARK) -->
+      <section class="pane theme-dark" data-pane="dark">
+        <canvas class="pane-bg-canvas" data-aero-bg="dark" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">11</span>
+              <span>Frutiger Aero · Midnight Aurora</span>
+            </div>
+            <div class="pane-meta">AURORA · BEVEL · GLASS</div>
+          </header>
+          <div class="pane-content" id="mount-dark"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

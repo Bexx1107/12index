@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · Apple Liquid Glass (2026)</title>
+    <link rel="stylesheet" href="../../fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="split-layout">
+      <!-- LEFT HALF: SLEEK LIGHT LIQUID GLASS -->
+      <section class="pane pane--light" data-surface="light" aria-label="Light Liquid Glass Components">
+        <canvas class="pane-bg-canvas" id="bg-light" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">01</span>
+              <span>Liquid Glass · Light</span>
+            </div>
+            <span class="pane-hex">CRYSTAL / 2026</span>
+          </header>
+          <div class="kit-stack" id="kit-light"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT HALF: SLEEK DARK LIQUID GLASS -->
+      <section class="pane pane--dark" data-surface="dark" aria-label="Dark Liquid Glass Components">
+        <canvas class="pane-bg-canvas" id="bg-dark" aria-hidden="true"></canvas>
+        <div class="pane-inner">
+          <header class="pane-header">
+            <div class="pane-title">
+              <span class="pane-index">01</span>
+              <span>Liquid Glass · Dark</span>
+            </div>
+            <span class="pane-hex">OBSIDIAN / 2026</span>
+          </header>
+          <div class="kit-stack" id="kit-dark"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "index12",
+  "version": "1.0.0",
+  "description": "Framework-agnostic open-code CLI for installing INDEX 12 UI component packs directly into any web project.",
+  "homepage": "https://12index.mashina.si",
+  "bin": {
+    "index12": "bin/index12.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "design-system",
+    "open-code",
+    "css",
+    "cli"
+  ],
+  "license": "MIT"
+}
